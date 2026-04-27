@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vis Viva</title>
+    <link rel="stylesheet" href="./public/style.css">
+</head>
+<body>
+    <div id="fpsCounter">FPS: 0</div>
+    <div id="crosshair"></div>
+    <div id="mainMenu">
+        <div class="menuPanel">
+            <h1>Main Menu</h1>
+            <button id="playBtn">Resume</button>
+            <button id="debugBtn">Show Debug</button>
+            <button id="cameraModeBtn">Switch to Third Person</button>
+            <button id="respawnBtn">Respawn</button>
+            <div class="settings">
+                <label>FOV: <span id="fovVal">70</span></label>
+                <input type="range" id="fovSlider" min="40" max="110" value="70">
+
+                <label>Sensitivity: <span id="mouseSensVal">0.004</span></label>
+                <input type="range" id="mouseSensSlider" min="0.001" max="0.01" step="0.001" value="0.004">
+
+                <label>Brightness: <span id="brightnessVal">0.6</span></label>
+                <input type="range" id="brightnessSlider" min="0" max="2" step="0.1" value="0.6">
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "/depend/three.js",
+            "rapier": "/node_modules/@dimforge/rapier3d-compat/rapier.mjs",
+            "@dimforge/rapier3d-compat": "/node_modules/@dimforge/rapier3d-compat/rapier.mjs",
+            "bvhcsg": "/node_modules/three-bvh-csg/build/index.module.js",
+            "three-mesh-bvh": "/node_modules/three-mesh-bvh/build/index.module.js"
+        }
+    }
+    </script>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="./public/main.js"></script>
+</body>
+</html>
